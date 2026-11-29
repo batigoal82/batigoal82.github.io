@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SwipeZero</title>
+  <style>
+    :root {
+      --bg: #101423;
+      --card: #181f36;
+      --border: #2c385e;
+      --text: #f3f6ff;
+      --muted: #b1bddb;
+      --mint: #2ee66b;
+      --sky: #4cc9ff;
+      --gold: #ffd133;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1d274b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--mint);
+      border-radius: 24px;
+      padding: 28px 26px;
+      box-shadow: 0 8px 0 #070a14;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(46, 230, 107, 0.14);
+      border: 1.5px solid var(--mint);
+      color: var(--mint);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--sky);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      background: rgba(76, 201, 255, 0.12);
+      color: var(--sky);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    a {
+      color: var(--mint);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .summary-box {
+      border-left: 4px solid var(--mint);
+      padding-left: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">100% Offline • Zero Data Collection</div>
+      <h1>SwipeZero Privacy Policy</h1>
+      <p class="meta">
+        App Package: <code>com.mocha.swipezero</code> &nbsp;•&nbsp;
+        Effective Date: November 29, 2026
+      </p>
+      <p class="summary-box">
+        <strong>Short version:</strong> SwipeZero runs 100% offline on your Android device.
+        It does not request the <code>INTERNET</code> permission, does not require an account,
+        does not contain ads or analytics trackers, and never uploads or shares your photos,
+        videos, or personal information.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Data We Collect</h2>
+      <p>
+        <strong>None.</strong> SwipeZero does not collect, transmit, store on external servers,
+        sell, or share any personal data, photos, videos, file names, usage analytics, device
+        identifiers, or crash reports.
+      </p>
+      <p>
+        In fact, SwipeZero explicitly removes the Android <code>INTERNET</code> permission from
+        its production app manifest so the operating system enforces zero network access from
+        within the app.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. How Your Photos &amp; Videos Are Processed</h2>
+      <p>
+        All gallery scanning, thumbnail rendering, swipe triage, batch trash staging, and
+        near-duplicate detection happen strictly on your device:
+      </p>
+      <ul>
+        <li>
+          <strong>Gallery Metadata Scanning:</strong> SwipeZero reads local file metadata
+          (file size, folder path, date, duration, and media URI) via Android's
+          <code>MediaStore</code> API to organize storage buckets such as Largest Videos,
+          WhatsApp &amp; Telegram Media, Screenshots &amp; Downloads, and Monthly Decks.
+        </li>
+        <li>
+          <strong>On-Device Near-Duplicate AI:</strong> Near-duplicate photo clustering runs
+          locally using a bundled MobileNet-V3-Small model via Google AI Edge MediaPipe Tasks
+          Vision. Images and generated numerical embeddings never leave your device.
+        </li>
+        <li>
+          <strong>Safe System Trash Deletion:</strong> Deleting staged media uses Android's
+          native <code>MediaStore.createTrashRequest()</code> system confirmation dialog, moving
+          approved files to Android's built-in 30-day Trash / Recycle Bin.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Local On-Device Storage</h2>
+      <p>
+        SwipeZero stores lightweight app state locally on your device using Android's Room
+        (SQLite) database and SharedPreferences:
+      </p>
+      <ul>
+        <li>IDs of photos/videos you chose to Keep, Favorite, or Stage for Trash (so you never review the same photo twice).</li>
+        <li>Compact on-device image feature vectors used for local near-duplicate detection.</li>
+        <li>Cumulative cleanup statistics (swipes used, total bytes freed, items deleted, and cached Lifetime Pro unlock status for offline use).</li>
+        <li>Your opt-in preference for the local Monthly Cleanup Reminder toggle.</li>
+      </ul>
+      <p>
+        You can clear reviewed history inside SwipeZero Settings at any time, or remove all
+        local app data completely by clearing app storage in Android Settings or uninstalling
+        the app.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Android Permissions Used</h2>
+      <ul>
+        <li>
+          <code>READ_MEDIA_IMAGES</code> &amp; <code>READ_MEDIA_VIDEO</code> (Android 13+) /
+          <code>READ_EXTERNAL_STORAGE</code> (Android 11–12): Required to scan your local
+          gallery, display photos and videos for swipe cleanup, detect near-duplicates offline,
+          and submit selected files to Android's native Trash dialog.
+        </li>
+        <li>
+          <code>READ_MEDIA_VISUAL_USER_SELECTED</code> (Android 14+): Used only to detect partial
+          gallery access so SwipeZero can inform you when full gallery access is needed for an
+          accurate Storage X-Ray.
+        </li>
+        <li>
+          <code>POST_NOTIFICATIONS</code> (Android 13+, strictly optional): Requested only if you
+          manually enable the opt-in local <em>Monthly Cleanup Reminder</em> toggle in Settings.
+          This reminder is scheduled locally via Android WorkManager and never uses remote push
+          notifications.
+        </li>
+        <li>
+          <code>com.android.vending.BILLING</code>: Used solely to communicate with the Google
+          Play Store app on your device for the optional one-time Lifetime Pro unlock.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Optional Sharing (Victory Card)</h2>
+      <p>
+        If you tap <strong>Share Victory Card</strong>, SwipeZero renders a summary PNG image
+        (showing total GB freed and file count—never any of your private photos) into a temporary
+        local cache folder and hands it to Android's native Share Sheet via a scoped
+        <code>FileProvider</code>. Nothing is shared unless you explicitly choose a destination
+        app.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Google Play Services (Purchases &amp; In-App Reviews)</h2>
+      <p>
+        SwipeZero offers an optional one-time non-consumable purchase (<code>lifetime_unlock</code>)
+        and may display Google Play's native In-App Review prompt after you have freed storage.
+        These flows are handled directly by the Google Play Store app on your device. SwipeZero
+        never accesses or stores your credit card details, billing address, or Google account
+        information. For details on how Google processes Play Store transactions, please review
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Children's Privacy</h2>
+      <p>
+        SwipeZero is a general-audience storage utility and is not directed to children under
+        the age of 13. Because SwipeZero collects no personal data from any user, we do not
+        knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy in the future (for example, to document a new offline
+        feature), we will post the revised version on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have any questions about SwipeZero or this Privacy Policy, please contact us at:
+        <br />
+        <strong>Email:</strong>
+        <a href="mailto:YOUR_SUPPORT_EMAIL@example.com">YOUR_SUPPORT_EMAIL@example.com</a>
+      </p>
+    </section>
+
+    <footer>
+      SwipeZero • 100% Offline Privacy-First Gallery Cleaner
+    </footer>
+  </main>
+</body>
+</html>
